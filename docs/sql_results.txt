@@ -1,0 +1,82 @@
+
+=== 1. Top 3 aircraft by total maintenance cost ===
+aircraft_id  total_cost
+      AC006   1805653.0
+      AC022   1805088.0
+      AC010   1781800.0
+
+=== 2. Cost per flight hour by aircraft type ===
+aircraft_type  events  cost_per_flight_hour
+         A350     984                 21.11
+         A380    1697                 20.57
+         A320     867                 20.08
+         B747    1452                 20.00
+
+=== 3. Task types with average cost above 10000 (HAVING) ===
+     task_type  avg_cost
+      Overhaul   41604.0
+Component swap   12716.0
+
+=== 4. Monthly cost with running total (window function) ===
+ year  month  monthly_cost  running_total
+ 2023      1     1172927.0      1172927.0
+ 2023      2      904046.0      2076973.0
+ 2023      3      708969.0      2785942.0
+ 2023      4      853414.0      3639356.0
+ 2023      5      734227.0      4373583.0
+ 2023      6      915830.0      5289413.0
+ 2023      7     1022888.0      6312300.0
+ 2023      8      856974.0      7169274.0
+ 2023      9      823068.0      7992342.0
+ 2023     10      925970.0      8918312.0
+ 2023     11      665860.0      9584172.0
+ 2023     12     1056093.0     10640264.0
+
+=== 5. Month-over-month change (LAG) ===
+ year  month  monthly_cost  change_vs_prev_month
+ 2023      1     1172927.0                   NaN
+ 2023      2      904046.0             -268882.0
+ 2023      3      708969.0             -195077.0
+ 2023      4      853414.0              144445.0
+ 2023      5      734227.0             -119187.0
+ 2023      6      915830.0              181603.0
+ 2023      7     1022888.0              107058.0
+ 2023      8      856974.0             -165914.0
+ 2023      9      823068.0              -33905.0
+ 2023     10      925970.0              102901.0
+ 2023     11      665860.0             -260110.0
+ 2023     12     1056093.0              390233.0
+
+=== 6. Most expensive event per aircraft (ROW_NUMBER) ===
+aircraft_id  event_id task_type  maintenance_cost
+      AC022      2043  Overhaul         102901.67
+      AC021      1575  Overhaul          88676.68
+      AC006        50  Overhaul          83694.92
+      AC004      2390  Overhaul          79316.83
+      AC016      3316  Overhaul          78746.70
+      AC026      1381  Overhaul          75052.51
+      AC015      3334  Overhaul          72578.08
+      AC024      3503  Overhaul          72482.45
+      AC011       596  Overhaul          72178.46
+      AC005      4279  Overhaul          69725.54
+
+=== 7. Aircraft with above-average total cost (CTE) ===
+aircraft_id  total_cost
+      AC006   1805653.0
+      AC022   1805088.0
+      AC010   1781800.0
+      AC017   1688333.0
+      AC028   1559018.0
+      AC024   1555960.0
+      AC016   1547240.0
+      AC026   1521255.0
+      AC015   1509350.0
+      AC001   1500545.0
+      AC005   1487691.0
+      AC030   1476293.0
+      AC014   1470536.0
+
+=== 8. Aircraft with no overhaul (LEFT JOIN ... IS NULL) ===
+Empty DataFrame
+Columns: [aircraft_id, aircraft_type]
+Index: []

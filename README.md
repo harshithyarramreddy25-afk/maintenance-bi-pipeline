@@ -58,3 +58,9 @@ Saved output of all queries: [docs/sql_results.txt](docs/sql_results.txt)
 ## Author
 
 Harshith Yarramreddy
+
+## Run with Docker
+
+1. `docker build -t maintenance-bi .`
+2. `docker run -p 8050:8050 maintenance-bi`
+3. Open http://127.0.0.1:8050

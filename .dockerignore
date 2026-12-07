@@ -1,0 +1,6 @@
+.venv
+.git
+__pycache__
+.pytest_cache
+data/warehouse.db
+.DS_Store
